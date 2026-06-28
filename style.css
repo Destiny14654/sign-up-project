@@ -1,0 +1,442 @@
+/* =========================================
+        GOOGLE FONT
+========================================= */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* =========================================
+        VARIABLES
+========================================= */
+:root {
+  --coral: #FF9B84;
+  --peach: #FFC8A2;
+  --cream: #FFF9F5;
+  --text:  #463B38;
+  --gray:  #6E6E6E;
+  --error: #e05555;
+  --ok:    #4caf7d;
+}
+
+/* =========================================
+        RESET
+========================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+        BODY — FLEX CENTER
+========================================= */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #FFF7F2 0%, #FFEEDC 45%, #EAF8FF 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* =========================================
+        LOGO
+========================================= */
+.logo {
+  font-family: "DM Serif Display", serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--coral);
+  letter-spacing: 4px;
+  text-align: center;
+  margin-bottom: 28px;
+  user-select: none;
+}
+
+/* =========================================
+        CARD
+========================================= */
+.signup-card {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 44px 40px 36px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.09);
+}
+
+.signup-card h1 {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.9rem;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.signup-card > p {
+  text-align: center;
+  color: var(--gray);
+  font-size: .88rem;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+/* =========================================
+        SOCIAL BUTTONS
+========================================= */
+.social-btn {
+  width: 100%;
+  padding: 13px;
+  border: 1.5px solid #ececec;
+  border-radius: 50px;
+  background: #fff;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--text);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.social-btn:hover {
+  background: #fff5f5;
+  border-color: var(--coral);
+}
+.social-btn i { font-size: 1.1rem; }
+
+/* =========================================
+        DIVIDER
+========================================= */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: #bbb;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #eee;
+}
+
+/* =========================================
+        INPUTS
+========================================= */
+.plain-input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #e5e5e5;
+  font-family: "Poppins", sans-serif;
+  font-size: .9rem;
+  color: var(--text);
+  margin-bottom: 14px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.plain-input:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(255,155,132,.15);
+}
+.plain-input.input-error {
+  border-color: var(--error) !important;
+  box-shadow: 0 0 0 3px rgba(224,85,85,.13) !important;
+  animation: shake .35s ease;
+}
+.plain-input.input-ok {
+  border-color: var(--ok) !important;
+  box-shadow: 0 0 0 3px rgba(76,175,125,.12) !important;
+}
+
+/* =========================================
+        PASSWORD WRAPPER
+========================================= */
+.pw-wrap {
+  position: relative;
+  margin-bottom: 8px;
+}
+.pw-wrap input {
+  width: 100%;
+  padding: 13px 46px 13px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #e5e5e5;
+  font-family: "Poppins", sans-serif;
+  font-size: .9rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.pw-wrap input:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(255,155,132,.15);
+}
+.pw-wrap input.input-error {
+  border-color: var(--error) !important;
+  box-shadow: 0 0 0 3px rgba(224,85,85,.13) !important;
+  animation: shake .35s ease;
+}
+.pw-wrap input.input-ok {
+  border-color: var(--ok) !important;
+  box-shadow: 0 0 0 3px rgba(76,175,125,.12) !important;
+}
+.toggle-pw {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: .5;
+  transition: opacity .2s;
+  padding: 0;
+}
+.toggle-pw:hover { opacity: 1; }
+
+/* =========================================
+        STRENGTH BAR
+========================================= */
+.strength-wrap {
+  height: 4px;
+  background: #eee;
+  border-radius: 10px;
+  margin: 6px 0 4px;
+  overflow: hidden;
+}
+.strength-bar {
+  height: 100%;
+  width: 0;
+  border-radius: 10px;
+  transition: width .3s, background .3s;
+}
+.strength-label {
+  font-size: .73rem;
+  font-weight: 600;
+  color: #aaa;
+  min-height: 16px;
+  margin-bottom: 8px;
+}
+
+/* =========================================
+        PASSWORD RULES
+========================================= */
+.pw-rules {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+}
+.pw-rules li {
+  font-size: .73rem;
+  color: #ccc;
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+  transition: color .2s;
+}
+.pw-rules li::before {
+  content: "✕";
+  position: absolute;
+  left: 0;
+  font-size: .65rem;
+  color: #ddd;
+  transition: color .2s;
+}
+.pw-rules li.ok { color: var(--ok); }
+.pw-rules li.ok::before { content: "✓"; color: var(--ok); }
+
+/* =========================================
+        MATCH ERROR
+========================================= */
+.match-error {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--error);
+  min-height: 18px;
+  margin: -4px 0 12px;
+}
+
+/* =========================================
+        SUBMIT BUTTON
+========================================= */
+.signup-btn {
+  width: 100%;
+  border: none;
+  padding: 15px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #FF9B84, #FFC8A2);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+  box-shadow: 0 10px 25px rgba(255,155,132,.35);
+  margin-top: 4px;
+}
+.signup-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(255,155,132,.45);
+}
+.signup-btn:active { transform: scale(.97); }
+
+/* =========================================
+        SIGN IN LINK
+========================================= */
+.signin-link {
+  text-align: center;
+  font-size: .85rem;
+  color: var(--gray);
+  margin-top: 20px;
+}
+.signin-link a {
+  color: var(--coral);
+  font-weight: 600;
+  text-decoration: none;
+}
+.signin-link a:hover { text-decoration: underline; }
+
+/* =========================================
+        SHAKE ANIMATION
+========================================= */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-7px); }
+  40%     { transform: translateX(7px); }
+  60%     { transform: translateX(-4px); }
+  80%     { transform: translateX(4px); }
+}
+
+/* =========================================
+        TOAST
+========================================= */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border-left: 5px solid var(--coral);
+  border-radius: 14px;
+  padding: 14px 26px;
+  box-shadow: 0 14px 36px rgba(0,0,0,.11);
+  font-family: "Poppins", sans-serif;
+  font-size: .93rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  z-index: 9999;
+  transition: opacity .3s, transform .3s;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+.toast-icon {
+  background: linear-gradient(135deg, #FF9B84, #FFC8A2);
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .85rem;
+  flex-shrink: 0;
+}
+
+/* =========================================
+        OAUTH MODAL
+========================================= */
+.oauth-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  backdrop-filter: blur(4px);
+  z-index: 9998;
+  align-items: center;
+  justify-content: center;
+}
+.oauth-overlay.show { display: flex; }
+.oauth-box {
+  background: #fff;
+  border-radius: 24px;
+  padding: 44px 38px;
+  max-width: 360px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 24px 56px rgba(0,0,0,.14);
+  animation: pop .22s ease;
+}
+@keyframes pop {
+  from { transform: scale(.85); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.oauth-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 1.4rem;
+  color: #bbb;
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+}
+.oauth-close:hover { color: var(--coral); }
+.oauth-icon { font-size: 2.6rem; margin-bottom: 14px; }
+.oauth-box h3 {
+  font-family: "DM Serif Display", serif;
+  color: var(--coral);
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+.oauth-box p {
+  color: var(--gray);
+  font-size: .88rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.oauth-btn {
+  border: none;
+  padding: 12px 32px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #FF9B84, #FFC8A2);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.oauth-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(255,155,132,.35);
+}
+
+/* =========================================
+        RESPONSIVE
+========================================= */
+@media (max-width: 520px) {
+  .signup-card { padding: 32px 24px 28px; }
+  .logo { font-size: 1.8rem; }
+}
